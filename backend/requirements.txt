@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+torch
+transformers
+pillow
+numpy
+scipy
+python-dotenv
+huggingface_hub
+requests
+google-generativeai
