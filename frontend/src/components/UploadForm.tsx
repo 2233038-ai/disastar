@@ -1,15 +1,18 @@
 import { useState, useRef } from 'react'
 import axios from 'axios'
-import { Upload, FileText } from 'lucide-react'
-import { AnalysisResponse } from '../App'
+import { Upload } from 'lucide-react'
+import { AnalysisResponse, HistoryItem } from '../App'
+import HistoryList from './HistoryList'
 
 interface Props {
   onAnalyzeStart: (previewUrl: string) => void;
-  onAnalyzeComplete: (data: AnalysisResponse) => void;
+  onAnalyzeComplete: (data: AnalysisResponse, imageUrl: string, postText: string) => void;
   loading: boolean;
+  history?: HistoryItem[];
+  onSelectHistory?: (item: HistoryItem) => void;
 }
 
-export default function UploadForm({ onAnalyzeStart, onAnalyzeComplete, loading }: Props) {
+export default function UploadForm({ onAnalyzeStart, onAnalyzeComplete, loading, history = [], onSelectHistory = () => {} }: Props) {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [postText, setPostText] = useState("");
@@ -39,7 +42,9 @@ export default function UploadForm({ onAnalyzeStart, onAnalyzeComplete, loading 
       const res = await axios.post("http://localhost:8000/api/analyze", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       });
-      onAnalyzeComplete(res.data);
+      if (preview) {
+        onAnalyzeComplete(res.data, preview, postText);
+      }
     } catch (err) {
       console.error(err);
       alert("Analysis failed. Please check the backend.");
@@ -58,13 +63,11 @@ export default function UploadForm({ onAnalyzeStart, onAnalyzeComplete, loading 
   };
 
   return (
-    <div className="card fade-in">
-      <h2 className="text-2xl mb-6">画像を解析する</h2>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        
-        {/* Image Upload Area */}
+    <div className="w-full max-w-2xl mx-auto">
+      {/* Upload Area - Fixed Aspect Ratio/Height */}
+      <div className="mb-8">
         <div 
-          className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${preview ? 'border-blue-500/50 bg-blue-500/5' : 'border-slate-600 hover:border-slate-500'}`}
+          className={`w-full h-[400px] border-2 border-dashed rounded-3xl flex flex-col items-center justify-center cursor-pointer transition-all relative overflow-hidden bg-white ${preview ? 'border-slate-300' : 'border-slate-800 hover:bg-slate-50'}`}
           onClick={() => fileInputRef.current?.click()}
         >
           <input 
@@ -76,52 +79,51 @@ export default function UploadForm({ onAnalyzeStart, onAnalyzeComplete, loading 
           />
           
           {preview ? (
-            <div className="relative">
-              <img src={preview} alt="Preview" className="max-h-64 mx-auto rounded-lg shadow-lg" />
-              <div className="mt-2 text-sm text-blue-400">クリックして画像を変更</div>
+            <div className="w-full h-full p-4 relative group">
+              <img src={preview} alt="Preview" className="w-full h-full object-contain" />
+              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span className="text-white font-bold bg-black/50 px-4 py-2 rounded-full">画像を変更</span>
+              </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-3 py-8">
-              <div className="p-4 bg-slate-800 rounded-full">
-                <Upload size={32} className="text-slate-400" />
-              </div>
-              <div className="text-lg font-medium text-slate-200">クリックして画像をアップロード</div>
-              <div className="text-sm text-slate-500">JPG または PNG 形式</div>
+            <div className="flex flex-col items-center gap-4">
+               {/* Icon imitating the one in the image (arrow up/upload) */}
+               <div className="mb-2">
+                  <Upload size={48} className="text-black" strokeWidth={2.5} />
+               </div>
+               <div className="text-lg font-bold text-slate-800 tracking-widest">写真をアップロード</div>
             </div>
           )}
         </div>
+      </div>
 
-        {/* Post Text Input */}
-        <div className="flex flex-col gap-2 text-left">
-          <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
-            <FileText size={16} />
-            投稿テキスト / キャプション (任意)
-          </label>
-          <textarea 
-            className="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all resize-none h-24"
-            placeholder="SNSの投稿文などをここに貼り付けて、画像との文脈整合性をチェックします..."
-            value={postText}
-            onChange={(e) => setPostText(e.target.value)}
-          />
+      <form onSubmit={handleSubmit} className="flex items-center gap-4 mb-12">
+        <div className="flex-1 h-32">
+            <textarea
+                className="w-full h-full border border-slate-300 rounded-2xl p-4 text-slate-700 focus:border-blue-500 outline-none text-base resize-none shadow-sm"
+                placeholder="補足情報を入力してください（任意）"
+                value={postText}
+                onChange={(e) => setPostText(e.target.value)}
+            />
         </div>
-
+        
         <button 
           type="submit" 
           disabled={!file || loading}
-          className={`btn-primary py-3 px-6 rounded-lg font-semibold text-lg shadow-lg flex items-center justify-center gap-2 ${(!file || loading) ? 'opacity-50 cursor-not-allowed' : 'hover:scale-[1.02] active:scale-[0.98] transition-transform'}`}
+          className={`w-32 h-32 rounded-full flex flex-col items-center justify-center shadow-lg transition-transform shrink-0 ${(!file || loading) ? 'bg-slate-400 cursor-not-allowed opacity-70' : 'bg-[#3b8a9e] hover:scale-105 active:scale-95 text-white'}`}
         >
           {loading ? (
-            <>
-              <div className="spinner w-5 h-5 border-2"></div>
-              解析中...
-            </>
+             <div className="spinner w-8 h-8 border-4 mb-2"></div>
           ) : (
             <>
-              解析を開始
+             <span className="text-xl font-bold mb-1">解析</span>
+             <span className="text-xl font-bold">スタート</span>
             </>
           )}
         </button>
       </form>
+
+      <HistoryList history={history} onSelect={onSelectHistory} />
     </div>
   )
 }

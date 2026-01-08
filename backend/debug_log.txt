@@ -1,0 +1,84 @@
+--- New Request ---
+Received post_text: 'スマトラ島沖地震' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': '津波によって浸水し、家屋が破壊された市街地の航空写真。背景には山々が見える。瓦礫が広範囲に散乱している様子から、大規模な災害が発生したことがわかる。', 'objects': ['家屋', '瓦礫', '水', '山', '市街地', '木々'], 'suspicious_score': 10, 'suspicious_reason': '写真全体の色調や瓦礫の散乱具合などから、不自然な点は見受けられない。高画質であり、加工された痕跡も認められないため、信頼性が高いと判断できる。', 'is_disaster': True, 'consistency_score': 95, 'consistency_reason': 'スマトラ島沖地震は津波を引き起こし、沿岸部の家屋を破壊した大規模な災害である。画像には津波によると思われる浸水と家屋の倒壊が写っており、補足情報と一致する。'}
+Consistency Score Extracted: 95
+--- New Request ---
+Received post_text: 'スマトラ島沖地震' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': 'スマトラ島沖地震後の航空写真。家屋が広範囲に浸水し、瓦礫が散乱している様子が写っている。背景には山々が連なっている。', 'objects': ['家屋', '水', '瓦礫', '山', '木', '道路'], 'suspicious_score': 10, 'suspicious_reason': '画像の解像度や画質は比較的良好で、不自然な点は見当たらない。災害の規模と被害状況から考えて、現実的な写真である可能性が高い。しかし、完全に加工の可能性を排除できないため、低いスコアをつけている。', 'is_disaster': True, 'consistency_score': 90, 'consistency_reason': 'スマトラ島沖地震による津波の被害状況と、画像に写っている浸水した家屋や瓦礫の様子が一致する。補足情報と画像の内容は整合性が高い。'}
+Consistency Score Extracted: 90
+--- New Request ---
+Received post_text: 'スマトラ島沖地震' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': 'スマトラ島沖地震によって津波の被害を受けたと思われる地域を空から撮影した写真。家屋は浸水し、瓦礫が散乱している。背景には山々が見える。', 'objects': ['家屋', '瓦礫', '水', '山', '木', '道路'], 'suspicious_score': 10, 'suspicious_reason': '画像の解像度が高く、撮影者の情報が不明な点から、若干の疑念が残る。しかし、自然災害の規模と被害状況は辻褄が合っている。', 'is_disaster': True, 'consistency_score': 95, 'consistency_reason': '画像に写っている家屋の浸水状況や瓦礫の散乱状況が、スマトラ島沖地震の津波被害の状況と一致している。航空写真である点も、災害発生後の状況把握のために撮影された可能性が高く、整合性が高い。'}
+Consistency Score Extracted: 95
+--- New Request ---
+Received post_text: '富士山噴火しました' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': '富士山が噴火し、火柱と噴煙が立ち上っている様子を描いた画像。山麓の村では火災が発生しており、雷も発生している。夕焼け空が赤く染まっている。', 'objects': ['富士山', '噴火', '噴煙', '火柱', '火災', '村', '雷', '夕焼け', '山', '建物'], 'suspicious_score': 80, 'suspicious_reason': '画像全体が非常に劇的で、現実離れした印象を受ける。特に、噴火の規模、雷の発生、山麓の火災が同時に発生している点が不自然。また、全体的な色調や光の表現が現実の写真というよりも絵画的であり、AI生成の可能性が高い。', 'is_disaster': True, 'consistency_score': 70, 'consistency_reason': '補足情報の「富士山噴火」という内容は画像と一致している。しかし、画像の情報量が非常に多く、噴火だけでなく、村の火災や雷など、災害が複合的に発生している状況は、現実の災害写真としてはやや不自然であり、過度に演出されている可能性が高い。'}
+Consistency Score Extracted: 70
+--- New Request ---
+Received post_text: 'スマトラ島沖地震
+' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': 'スマトラ島沖地震後の被災地の航空写真。家屋が浸水し、瓦礫が散乱している様子が写っている。背景には山が見える。', 'objects': ['家屋', '瓦礫', '水', '山', '木', '建物'], 'suspicious_score': 10, 'suspicious_reason': '画像全体の色合いがやや不自然に見えるが、災害写真としてはあり得る範囲内である。詳細な検証は必要。', 'is_disaster': True, 'consistency_score': 90, 'consistency_reason': 'スマトラ島沖地震の補足情報と、津波によると思われる浸水と瓦礫の状況が画像に写っており、整合性が高い。'}
+Consistency Score Extracted: 90
+--- New Request ---
+Received post_text: 'スマトラ島沖地震' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': 'スマトラ島沖地震によって津波の被害を受けたと思われる地域を空から撮影した画像。家屋が浸水し、瓦礫が散乱している様子が広範囲にわたって確認できる。背景には山地が広がっている。', 'objects': ['浸水した家屋', '瓦礫', '山', '水面', '住宅地', '森林'], 'suspicious_score': 20, 'suspicious_reason': '画像全体の状態は自然災害による被害状況と一致しており、不自然な加工や合成の痕跡は見られない。ただし、画像の出所が不明であるため、完全に信頼できるとは言えない。', 'is_disaster': True, 'consistency_score': 90, 'consistency_reason': '画像に写っている大規模な浸水被害と瓦礫の状況は、スマトラ島沖地震による津波被害の状況と一致する。補足情報との関連性が高く、矛盾は見られない。'}
+Consistency Score Extracted: 90
+--- New Request ---
+Received post_text: '富士山噴火' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': '富士山の噴火を描いた画像。山頂から噴煙が上がり、火口から噴石が飛び散っている。麓の村では火災が発生し、煙が立ち上っている。空には稲妻が走り、全体的に不穏な雰囲気を醸し出している。', 'objects': ['富士山', '噴煙', '噴石', '火災', '村', '稲妻', '雲', '家屋'], 'suspicious_score': 80, 'suspicious_reason': '噴火の様子が現実離れしており、特に噴石の軌跡や稲妻の描写が不自然。また、麓の村の火災の規模や、村人の避難行動の描写が不足しているように見える。全体的に見て、現実の災害写真というよりは、CGやイラストレーションのような印象を受ける。', 'is_disaster': True, 'consistency_score': 70, 'consistency_reason': '画像は富士山の噴火という補足情報と一致している。しかし、画像の細部の表現が現実の噴火現象と完全に合致しているとは言い難い部分があるため、完全な一致とは言えない。例えば、噴石の量や火災の広がり方などが現実の噴火事例と比較して、誇張されている可能性がある。'}
+Consistency Score Extracted: 70
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+Gemini Analysis RAW: {'caption': '広範囲な水没被害を受けた市街地の航空写真。家屋は浸水し、瓦礫が散乱している。背景には山地が広がり、遠景には陸地が確認できる。災害による甚大な被害状況を示している。', 'objects': ['家屋', '瓦礫', '水没地域', '山', '木々', '集落'], 'suspicious_score': 15, 'suspicious_reason': '画像の解像度や全体的な状況から、加工された痕跡は見当たらない。災害の規模や被害の様子が現実的である。ただし、情報源が不明なため、念のため疑念スコアを若干上げる。', 'is_disaster': True}
+Consistency Score Extracted: None
+--- New Request ---
+Received post_text: 'スマトラ島沖地震' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': 'スマトラ島沖地震後の航空写真。家屋は浸水し、瓦礫が散乱している。背景には山地が広がり、海岸線が見える。町全体が水に浸かっており、甚大な被害が出ていることがわかる。', 'objects': ['家屋', '瓦礫', '水', '山', '木', '道路', '海岸線'], 'suspicious_score': 10, 'suspicious_reason': '画像の解像度や画質に不自然な点はない。瓦礫や浸水の様子も自然であり、加工された痕跡は見当たらない。', 'is_disaster': True, 'consistency_score': 95, 'consistency_reason': '画像は、広範囲にわたる浸水と家屋の破壊を示しており、スマトラ島沖地震による津波被害の状況と一致する。地形もスマトラ島の沿岸部と矛盾しない。'}
+Consistency Score Extracted: 95
+--- New Request ---
+Received post_text: '長野県白馬村周辺では、最近（2025年12月）スキー場でのクマの目撃が相次ぎ、冬眠時期にもかかわらず出没が続いています。' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': 'スキー場にクマが出没している様子の画像。雪の上にクマが歩いており、上部には「警戒 スキー場に"越冬クマ"出没か」、「クマも驚いた顔していた」というテロップ、下部には「急接近」というテロップが表示されている。左側には「長野・白馬村 今月7日」と場所と日付が記載されている。', 'objects': ['クマ', '雪', 'スキー場', 'テロップ'], 'suspicious_score': 30, 'suspicious_reason': '画像自体に加工された痕跡は見られない。テロップや場所の記載から、報道系の画像である可能性があり、フェイクの可能性は低いと判断できる。', 'is_disaster': True, 'consistency_score': 80, 'consistency_reason': '補足情報と画像の内容は概ね一致している。長野県白馬村のスキー場周辺でクマが目撃されているという情報と、スキー場にクマが出没している画像が一致する。ただし、画像の日付が「今月7日」と曖昧であり、2025年12月の情報と完全に一致しているとは言い切れないため、80点とした。'}
+Consistency Score Extracted: 80
+--- New Request ---
+Received post_text: '富士山噴火しました
+' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': '富士山が噴火している様子を描いた画像。山頂からは大量の火山灰と溶岩が噴出し、山麓の村には火災が発生している。空には稲妻が走り、災害の様子が強調されている。', 'objects': ['富士山', '噴火', '火山灰', '溶岩', '火災', '村', '稲妻', '煙', '人々'], 'suspicious_score': 80, 'suspicious_reason': '噴火の様子や稲妻の描写が現実離れしており、特に噴火の規模に対して火砕流や溶岩流が広範囲に見られないなど、不自然な点が見られる。また、全体的に絵画的・CG的な表現であり、写真としてのリアリティに欠ける。', 'is_disaster': True, 'consistency_score': 70, 'consistency_reason': '補足情報と画像の内容は一致しているが、画像のリアリティに疑問が残るため、完全な一致とは言えない。富士山が噴火している状況は表現されているが、現実の噴火とは異なる描写がいくつか見られる。'}
+Consistency Score Extracted: 70
+--- New Request ---
+Received post_text: '大津波来た！！！！！！！' (Type: <class 'str'>)
+--- New Request ---
+Received post_text: 'この画像AIかもしれないよね' (Type: <class 'str'>)
+--- New Request ---
+Received post_text: 'この画像はAIかもしれないよな
+' (Type: <class 'str'>)
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+Gemini API Exception: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+Gemini Analysis RAW: {'caption': '雪に覆われたスキー場のような場所で、黒っぽいクマが前方を向いて歩いている様子を捉えた画像です。テレビニュースのようなテロップが表示されており、上部には「警戒 スキー場に“越冬クマ”出没か」と書かれ、その下には「「クマも驚いた顔をしていた」」というコメントと、「提供:mk2blackさん」という情報源が記載されています。左側には「長野・白馬村 今月7日」という場所と日付が示され、右下には黄色の枠で囲まれた「急接近」という文字が見えます。', 'objects': ['クマ', '雪', 'スキー場', 'テレビテロップ（警戒、越冬クマ出没、長野・白馬村、今月7日、提供:mk2blackさん、急接近）'], 'suspicious_score': 15, 'suspicious_reason': 'この画像はテレビ番組の画面を撮影したものであると見られ、全体的にテレビニュースの形式に沿っています。クマの映像はやや不鮮明ですが、これは元の映像の画質やテレビ画面を撮影したことによるものであり、不自然なデジタル加工や合成の痕跡は見当たりません。テロップには場所、日付、情報提供者が明記されており、情報源が明確であるため、画像自体が加工されたフェイクである可能性は低いと判断されます。ただし、元の映像の真偽については、この画像単体では判断できません。', 'is_disaster': True}
+Consistency Score Extracted: None
+--- New Request ---
+Received post_text: '熊だ！' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': '雪が積もったスキー場のような場所で、黒いクマがカメラに向かって歩いている様子の画像です。画像には「警戒 スキー場に“越冬クマ”出没か」「長野・白馬村 今月7日」「急接近」といったニュース番組のテロップが表示されています。', 'objects': ['クマ', '雪', 'スキー場（斜面）', 'ニューステロップ'], 'suspicious_score': 10, 'suspicious_reason': '画像はニュース番組のテロップが含まれており、報道された内容の一部であると考えられます。不自然な合成や加工の痕跡は見当たらず、画質の粗さは元の映像の特性やスクリーンショットによるものと推測され、画像自体がフェイクである可能性は低いと判断します。', 'is_disaster': True, 'consistency_score': 100, 'consistency_reason': 'ユーザーの補足情報「熊だ！」は、画像中央に明確に映っている動物がクマであること、および画像内のテロップにも「クマ」と明記されていることから、画像の内容と完全に一致しています。'}
+Consistency Score Extracted: 100
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+Gemini Analysis RAW: {'caption': '晴れた日の昼間、日本の住宅地で道路が土砂と家屋の瓦礫で塞がれている様子を捉えた画像です。道路の右側にある斜面から建物が崩壊し、木材や建材などが大量に路上に散乱しています。左奥には比較的新しい白い高層マンションが見え、手前にはガードレールがあります。遠くには数人の人物が確認できますが、道路は通行不能な状態です。', 'objects': ['瓦礫', '崩壊した建物', '傾斜した建物', '擁壁', '道路', 'ガードレール', '高層マンション', '電線', '木々', '人物'], 'suspicious_score': 5, 'suspicious_reason': '画像には加工やフェイクを疑わせる不自然な点はほとんど見られません。光の当たり方、影の向き、瓦礫の堆積状況、建物の損壊状況が物理的に自然であり、高解像度で細部も鮮明に写っています。合成や編集の痕跡（不自然なエッジ、ピクセル化のムラなど）は確認できず、実際の災害現場を撮影したものである可能性が非常に高いです。', 'is_disaster': True}
+Consistency Score Extracted: None
+--- New Request ---
+Received post_text: 'None' (Type: <class 'NoneType'>)
+Gemini Analysis RAW: {'caption': '日本の住宅街の坂道で、斜面に建つ家屋が崩壊し、大量の木材や建材、生活用品の瓦礫が道路を覆い尽くしている災害現場の様子。手前にはガードレールがあり、遠方には無事な高層マンションが見えます。空は晴れています。', 'objects': ['瓦礫', '崩壊した家屋', '道路', 'ガードレール', '電柱', '電線', '集合住宅（マンション）', '木々', '土留め壁', '簡易的な小屋'], 'suspicious_score': 5, 'suspicious_reason': '画像には不自然な合成や加工の兆候はほとんど見られません。瓦礫の散らばり方、崩壊した建物の構造、光と影の整合性、被写界深度の表現などが自然であり、実際の災害現場を捉えたものとして非常に現実感があります。極端に不自然な点がないため、真偽の疑いは低いと判断されます。', 'is_disaster': True}
+Consistency Score Extracted: None
+--- New Request ---
+Received post_text: '東日本大震災' (Type: <class 'str'>)
+Gemini Analysis RAW: {'caption': '津波により発生したとみられる大量の瓦礫が広範囲に積み重なっている災害現場の様子を捉えた画像です。手前には白いSUVが横転し、その周りには木材の破片、家屋の残骸、生活用品、ドラム缶、タイヤなどが散乱しています。奥にはさらに多くの乗用車（白い車、青い車など）が瓦礫に埋もれており、背景には青と黄色の高架橋のような構造物が見えます。この構造物の下にも瓦礫が堆積しており、「制限高 4.3M」といった日本語の表記が確認できます。空は曇り空で、遠くには煙のようなものが立ち上っています。', 'objects': ['瓦礫', '自動車', '高架橋', 'ドラム缶', 'タイヤ', '家屋の残骸', '木材', '建物', '電線', '空'], 'suspicious_score': 5, 'suspicious_reason': '画像は広範囲にわたる甚大な災害の様子を写しており、不自然な合成や加工の兆候は見られません。瓦礫の積み重なり方、車両の損傷具合、光の当たり方など、現実の災害現場に即した描写であり、非常に本物らしいと判断されます。', 'is_disaster': True, 'consistency_score': 98, 'consistency_reason': '画像は津波によって流されたとみられる大量の瓦礫と車両が積み重なり、街が壊滅的な被害を受けている状況を明確に示しています。この状況は、補足情報である「東日本大震災」で発生した津波による甚大な被害と完全に一致します。また、高架橋のような構造物に見られる日本語の表記から、日本国内で発生した災害であることが強く示唆され、補足情報との整合性が非常に高いです。'}
+Consistency Score Extracted: 98

@@ -17,7 +17,7 @@ app = FastAPI()
 # CORS settings
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # Frontend URL
+    allow_origins=["http://localhost:5173", "http://localhost:5174"],  # Frontend URL
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -84,6 +84,11 @@ async def analyze_image(
     mode: str = Form(...),
     post_text: Optional[str] = Form(None)
 ):
+    # DEBUG LOGGING TO FILE
+    with open("debug_log.txt", "a", encoding="utf-8") as f:
+        f.write(f"--- New Request ---\n")
+        f.write(f"Received post_text: '{post_text}' (Type: {type(post_text)})\n")
+
     # Read image bytes
     image_bytes = await image.read()
     
@@ -95,6 +100,8 @@ async def analyze_image(
     gemini_objects = []
     gemini_score = 0
     gemini_reason = ""
+    consistency_score = None
+    consistency_reason = None
     
     try:
         GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -102,21 +109,43 @@ async def analyze_image(
             raise Exception("GEMINI_API_KEY not found")
             
         genai.configure(api_key=GEMINI_API_KEY)
-        model = genai.GenerativeModel('gemini-2.0-flash-exp')
+        # Use gemini-2.5-flash (Verified available)
+        model = genai.GenerativeModel('gemini-2.5-flash')
         pil_image = Image.open(io.BytesIO(image_bytes))
         
-        prompt = """
+        # Construct prompt based on whether post_text is provided
+        base_prompt = """
         あなたは災害画像の真偽検証を行うAIスペシャリストです。
         この画像を分析し、以下の情報をJSON形式で出力してください。
-        JSONのキーは必ず以下のようにしてください:
-        {
-            "caption": "画像の詳細な説明（日本語）",
-            "objects": ["検出された主な物体や要素（日本語リスト）"],
-            "suspicious_score": 0から100の数値（高いほど怪しい・加工やフェイクの疑いがある）,
-            "suspicious_reason": "なぜ怪しいと判断したか、またはなぜ本物らしいかの理由（日本語）",
-            "is_disaster": true または false
-        }
         """
+
+        if post_text:
+            prompt = base_prompt + f"""
+            ユーザーから以下の「補足情報」が提供されました:
+            "{post_text}"
+
+            JSONのキーは必ず以下のようにしてください:
+            {{
+                "caption": "画像の詳細な説明（日本語）",
+                "objects": ["検出された主な物体や要素（日本語リスト）"],
+                "suspicious_score": 0から100の数値（高いほど怪しい・加工やフェイクの疑いがある）,
+                "suspicious_reason": "なぜ怪しいと判断したか、またはなぜ本物らしいかの理由（日本語）",
+                "is_disaster": true または false,
+                "consistency_score": 0から100の数値（100は画像と補足情報が完全に一致、0は完全に矛盾）,
+                "consistency_reason": "補足情報と画像の内容が一致しているか、矛盾しているかの理由（日本語）"
+            }}
+            """
+        else:
+            prompt = base_prompt + """
+            JSONのキーは必ず以下のようにしてください:
+            {
+                "caption": "画像の詳細な説明（日本語）",
+                "objects": ["検出された主な物体や要素（日本語リスト）"],
+                "suspicious_score": 0から100の数値（高いほど怪しい・加工やフェイクの疑いがある）,
+                "suspicious_reason": "なぜ怪しいと判断したか、またはなぜ本物らしいかの理由（日本語）",
+                "is_disaster": true または false
+            }
+            """
         
         print("DEBUG: Calling Gemini API...", file=sys.stderr)
         response = model.generate_content([prompt, pil_image])
@@ -133,11 +162,20 @@ async def analyze_image(
         gemini_objects = gemini_analysis.get("objects", [])
         gemini_score = gemini_analysis.get("suspicious_score", 0)
         gemini_reason = gemini_analysis.get("suspicious_reason", "")
+        # consistency items
+        consistency_score = gemini_analysis.get("consistency_score", None)
+        consistency_reason = gemini_analysis.get("consistency_reason", None)
+
         print(f"DEBUG: Gemini Analysis: {gemini_analysis}", file=sys.stderr)
+        with open("debug_log.txt", "a", encoding="utf-8") as f:
+            f.write(f"Gemini Analysis RAW: {gemini_analysis}\n")
+            f.write(f"Consistency Score Extracted: {gemini_analysis.get('consistency_score')}\n")
 
     except Exception as e:
         print(f"Gemini API Exception: {e}", file=sys.stderr)
-        caption = "Gemini解析エラー"
+        with open("debug_log.txt", "a", encoding="utf-8") as f:
+            f.write(f"Gemini API Exception: {str(e)}\n")
+        caption = f"Gemini解析エラー: {str(e)}"
 
     # 2. Google Cloud Vision API (Label Detection)
     vision_labels = []
@@ -227,6 +265,8 @@ async def analyze_image(
                 "hf_energy": 0.0
             },
             "clip_similarity": None,
+            "consistency_score": consistency_score,
+            "consistency_reason": consistency_reason,
             "technical_details": "Gemini 2.0 Flash Exp (Multimodal Analysis) + ELA解析"
         }
     }
